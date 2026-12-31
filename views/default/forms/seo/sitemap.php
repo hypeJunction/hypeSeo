@@ -47,20 +47,23 @@ $get_static_urls('footer');
 
 $title = elgg_echo('seo:sitemap:static');
 
-$mod = elgg_view_input('plaintext', [
+$mod = elgg_view_field([
+	'#type' => 'plaintext',
 	'name' => 'static',
 	'value' => implode(PHP_EOL, array_filter(array_unique($static))),
-	'label' => elgg_echo('seo:sitemap:urls'),
+	'#label' => elgg_echo('seo:sitemap:urls'),
 ]);
 
-$mod .= elgg_view_input('select', [
+$mod .= elgg_view_field([
+	'#type' => 'select',
 	'name' => 'priority[static]',
 	'value' => 1,
 	'options' => range(0, 1, 0.1),
-	'label' => elgg_echo('seo:sitemap:priority'),
+	'#label' => elgg_echo('seo:sitemap:priority'),
 ]);
 
-$mod .= elgg_view_input('select', [
+$mod .= elgg_view_field([
+	'#type' => 'select',
 	'name' => 'changefreq[static]',
 	'value' => 'monthly',
 	'options' => [
@@ -72,7 +75,7 @@ $mod .= elgg_view_input('select', [
 		'hourly',
 		'always',
 	],
-	'label' => elgg_echo('seo:sitemap:changefreq'),
+	'#label' => elgg_echo('seo:sitemap:changefreq'),
 ]);
 
 echo elgg_view_module('aside', $title, $mod);
@@ -100,14 +103,16 @@ foreach ($options as $key => $label) {
 
 	$mod = '';
 
-	$mod .= elgg_view_input('select', [
+	$mod .= elgg_view_field([
+		'#type' => 'select',
 		'name' => "priority[$key]",
 		'value' => 0.8,
 		'options' => range(0, 1, 0.1),
-		'label' => elgg_echo('seo:sitemap:priority'),
+		'#label' => elgg_echo('seo:sitemap:priority'),
 	]);
 
-	$mod .= elgg_view_input('select', [
+	$mod .= elgg_view_field([
+		'#type' => 'select',
 		'name' => "changefreq[$key]",
 		'value' => 'daily',
 		'options' => [
@@ -119,13 +124,14 @@ foreach ($options as $key => $label) {
 			'hourly',
 			'always',
 		],
-		'label' => elgg_echo('seo:sitemap:changefreq'),
+		'#label' => elgg_echo('seo:sitemap:changefreq'),
 	]);
 
 	echo elgg_view_module('info', $label, $mod);
 }
 
-echo elgg_view_input('submit', [
-	'field_class' => 'elgg-foot',
+echo elgg_view_field([
+	'#type' => 'submit',
+	'#class' => 'elgg-foot',
 	'value' => elgg_echo('seo:sitemap:generate'),
 ]);

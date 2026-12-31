@@ -1,6 +1,7 @@
 <?php
 
-echo elgg_view_input('hidden', [
+echo elgg_view_field([
+	'#type' => 'hidden',
 	'name' => 'seo[admin_defined]',
 	'value' => true,
 ]);

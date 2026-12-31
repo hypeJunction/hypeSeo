@@ -14,46 +14,53 @@ echo elgg_format_element('p', [
 	'class' => 'elgg-text-help',
 ], elgg_autop(elgg_echo('seo:settings:edit:help')));
 
-echo elgg_view_input('hidden', [
+echo elgg_view_field([
+	'#type' => 'hidden',
 	'name' => 'seo[admin_defined]',
 	'value' => true,
 ]);
 
 $path = elgg_extract('path', $data, $svc->normalizeUri($uri));
-echo elgg_view_input('hidden', [
+echo elgg_view_field([
+	'#type' => 'hidden',
 	'name' => 'seo[path]',
 	'value' => $path,
 ]);
-echo elgg_view_input('text', [
+echo elgg_view_field([
+	'#type' => 'text',
 	'value' => $path,
 	'disabled' => true,
-	'label' => elgg_echo('seo:path'),
+	'#label' => elgg_echo('seo:path'),
 ]);
 
-echo elgg_view_input('text', [
+echo elgg_view_field([
+	'#type' => 'text',
 	'name' => 'seo[sef_path]',
 	'value' => elgg_extract('sef_path', $data, $path),
 	'required' => true,
-	'label' => elgg_echo('seo:sef_path'),
-	'help' => elgg_echo('seo:sef_path:help'),
+	'#label' => elgg_echo('seo:sef_path'),
+	'#help' => elgg_echo('seo:sef_path:help'),
 ]);
 
-echo elgg_view_input('text', [
+echo elgg_view_field([
+	'#type' => 'text',
 	'name' => 'seo[title]',
 	'value' => elgg_extract('title', $data),
-	'label' => elgg_echo('seo:title'),
+	'#label' => elgg_echo('seo:title'),
 ]);
 
-echo elgg_view_input('text', [
+echo elgg_view_field([
+	'#type' => 'text',
 	'name' => 'seo[description]',
 	'value' => elgg_extract('description', $data),
-	'label' => elgg_echo('seo:description'),
+	'#label' => elgg_echo('seo:description'),
 ]);
 
-echo elgg_view_input('tags', [
+echo elgg_view_field([
+	'#type' => 'tags',
 	'name' => 'seo[keywords]',
 	'value' => elgg_extract('keywords', $data),
-	'label' => elgg_echo('seo:keywords'),
+	'#label' => elgg_echo('seo:keywords'),
 ]);
 
 $tags = array(
@@ -85,14 +92,16 @@ foreach ($tags as $tag) {
 }
 
 foreach ($metatags as $tag => $value) {
-	echo elgg_view_input('text', [
+	echo elgg_view_field([
+		'#type' => 'text',
 		'name' => "seo[metatags][$tag]",
 		'value' => $value,
-		'label' => $tag,
+		'#label' => $tag,
 	]);
 }
 
-echo elgg_view_input('submit', [
+echo elgg_view_field([
+	'#type' => 'submit',
 	'wrapper_class' => 'elgg-foot',
 	'value' => elgg_echo('save'),
 ]);

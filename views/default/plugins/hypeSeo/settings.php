@@ -6,37 +6,40 @@ if (!isset($entity->inline_rewrites)) {
 	$entity->inline_rewrites = true;
 }
 
-echo elgg_view_input('select', [
+echo elgg_view_field([
+	'#type' => 'select',
 	'name' => 'params[inline_rewrites]',
 	'value' => $entity->inline_rewrites,
 	'options_values' => [
 		0 => elgg_echo('option:no'),
 		1 => elgg_echo('option:yes'),
 	],
-	'label' => elgg_echo('seo:settings:inline_rewrites'),
-	'help' => elgg_echo('seo:settings:inline_rewrites:help'),
+	'#label' => elgg_echo('seo:settings:inline_rewrites'),
+	'#help' => elgg_echo('seo:settings:inline_rewrites:help'),
 ]);
 
-echo elgg_view_input('select', [
+echo elgg_view_field([
+	'#type' => 'select',
 	'name' => 'params[redirect_to_canonical]',
 	'value' => $entity->redirect_to_canonical,
 	'options_values' => [
 		0 => elgg_echo('option:no'),
 		1 => elgg_echo('option:yes'),
 	],
-	'label' => elgg_echo('seo:settings:redirect_to_canonical'),
-	'help' => elgg_echo('seo:settings:redirect_to_canonical:help'),
+	'#label' => elgg_echo('seo:settings:redirect_to_canonical'),
+	'#help' => elgg_echo('seo:settings:redirect_to_canonical:help'),
 ]);
 
-echo elgg_view_input('select', [
+echo elgg_view_field([
+	'#type' => 'select',
 	'name' => 'params[rel_follow]',
 	'value' => $entity->rel_follow,
 	'options_values' => [
 		0 => elgg_echo('option:no'),
 		1 => elgg_echo('option:yes'),
 	],
-	'label' => elgg_echo('seo:settings:rel_follow'),
-	'help' => elgg_echo('seo:settings:rel_follow:help'),
+	'#label' => elgg_echo('seo:settings:rel_follow'),
+	'#help' => elgg_echo('seo:settings:rel_follow:help'),
 ]);
 
 $svc = \hypeJunction\Seo\RewriteService::getInstance();
@@ -62,9 +65,10 @@ echo elgg_format_element('p', [
 
 foreach ($options as $key => $label) {
 	list($type, $subtype) = explode(':', $key);
-	echo elgg_view_input('text', [
+	echo elgg_view_field([
+		'#type' => 'text',
 		'name' => "params[$key]",
 		'value' => $svc->getTargetUrlPattern($type, $subtype),
-		'label' => $label,
+		'#label' => $label,
 	]);
 }
