@@ -2,7 +2,7 @@
 
 namespace hypeJunction\Seo\Upgrades;
 
-use Elgg\Upgrade\Batch;
+use Elgg\Upgrade\AsynchronousUpgrade;
 use Elgg\Upgrade\Result;
 
 /**
@@ -14,59 +14,42 @@ use Elgg\Upgrade\Result;
  * matches plugin entities by title, the 3.x entity is orphaned on upgrade and
  * all admin-configured settings become inaccessible.
  */
-class MigratePluginId implements Batch {
+class MigratePluginId extends AsynchronousUpgrade {
 
 	const OLD_ID = 'hypeSeo';
 	const NEW_ID = 'hypeseo';
 
-	/**
-     * @return int
-     */
-    public function getVersion(): int {
+	public function getVersion(): int {
 		return 2026041700;
 	}
 
-	/**
-     * @return bool
-     */
-    public function shouldBeSkipped(): bool {
+	public function shouldBeSkipped(): bool {
 		return !$this->getOldPluginEntity() instanceof \ElggPlugin;
 	}
 
-	/**
-     * @return bool
-     */
-    public function needsIncrementOffset(): bool {
+	public function needsIncrementOffset(): bool {
 		return false;
 	}
 
-	/**
-     * @return int
-     */
-    public function countItems(): int {
-		return Batch::UNKNOWN_COUNT;
+	public function countItems(): int {
+		return self::UNKNOWN_COUNT;
 	}
 
-	/**
-     * @param Result $result
-     * @param mixed $offset
-     * @return Result
-     */
-    public function run(Result $result, $offset): Result {
+	public function run(Result $result, $offset): Result {
 		$old = $this->getOldPluginEntity();
 		if (!$old instanceof \ElggPlugin) {
 			$result->markComplete();
 			return $result;
 		}
 
-		$new = \elgg_get_plugin_from_id(self::NEW_ID);
+		$new = elgg_get_plugin_from_id(self::NEW_ID);
 		if (!$new instanceof \ElggPlugin) {
 			$result->addError(self::NEW_ID . ' plugin entity not found; cannot migrate settings');
 			$result->markComplete();
 			return $result;
 		}
 
-		$settings = $old->getAllPrivateSettings();
+		$settings = $old->getAllSettings();
 		foreach ($settings as $name => $value) {
 			if ($name === \ElggPlugin::PRIORITY_SETTING_NAME) {
 				// Skip internal priority — the new entity manages its own ordering
@@ -90,11 +73,8 @@ class MigratePluginId implements Batch {
 		return $result;
 	}
 
-	/**
-     * @return ?ElggPlugin
-     */
-    private function getOldPluginEntity(): ?\ElggPlugin {
-$entities = \elgg_get_entities([
+	private function getOldPluginEntity(): ?\ElggPlugin {
+$entities = elgg_get_entities([
 			'type' => 'object',
 			'subtype' => 'plugin',
 			'metadata_name_value_pairs' => [
